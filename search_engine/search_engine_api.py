@@ -5,7 +5,7 @@ from search_engine import SearchEngine
 
 app = FastAPI()
 
-model_path = "Qwen3-VL-Embedding-2B"
+model_path = "search_engine/models/Qwen/Qwen3-VL-Embedding-2B"
 corpus_path = ["search_engine/corpus/image_index"]
 
 engine = SearchEngine(model_path)

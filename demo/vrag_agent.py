@@ -59,7 +59,7 @@ class VRAG:
     def search(self, query):
         if isinstance(query, str):
             query = [query]
-        search_response = requests.post(self.search_url, json={"queries": query, "top_k": 3})
+        search_response = requests.post(self.search_url, json={"queries": query, "top_k": 3, "vrag_ret": True})
         search_results = search_response.json()
         image_path_list = [result['image_file'] for result in search_results[0]]
         return image_path_list

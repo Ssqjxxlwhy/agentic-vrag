@@ -128,3 +128,6 @@ tests/e2e/toy_examples/deepspeed/synchronous/output.txt
 logs
 log
 outputs
+models/
+search_engine/models/
+search_engine/corpus/image_index/

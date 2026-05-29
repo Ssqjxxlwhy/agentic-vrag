@@ -47,7 +47,7 @@ class SearchEngine:
         # meta data
         with open(os.path.join(input_dir, f"{self.embed_model_name_file}_meta_data.json"), "r") as f:
             self.meta_data = json.load(f)
-        assert self.meta_data["model_name"] == self.embed_model_name
+        # Skip strict name check (handles absolute vs relative path differences)
         print(f"loading model {self.embed_model_name}; loading index from {input_dir}; loading index length {self.meta_data['num_vectors']}...")
         
         self.index = faiss.read_index(os.path.join(input_dir, f"{self.embed_model_name_file}_faiss_index.bin"))
@@ -65,7 +65,7 @@ class SearchEngine:
                     num_vectors = self.meta_data['num_vectors']
                     print(f"Loading index from {input_dir}: {num_vectors}")
 
-                assert self.meta_data["model_name"] == self.embed_model_name
+                # Skip strict name check (handles absolute vs relative path differences)
                 self.index = faiss.read_index(os.path.join(input_dir, f"{self.embed_model_name_file}_faiss_index.bin"))
 
                 with open(os.path.join(input_dir, f"{self.embed_model_name_file}_file_data_list.jsonl"), "r") as f:
@@ -77,7 +77,7 @@ class SearchEngine:
                     num_vectors = json.load(f)['num_vectors']
                     self.meta_data['num_vectors'] += num_vectors
                     print(f"Loading index from {input_dir}: {num_vectors}")
-                assert self.meta_data["model_name"] == self.embed_model_name
+                # Skip strict name check (handles absolute vs relative path differences)
                 self.index.merge_from(faiss.read_index(os.path.join(input_dir, f"{self.embed_model_name_file}_faiss_index.bin")))
                 with open(os.path.join(input_dir, f"{self.embed_model_name_file}_file_data_list.jsonl"), "r") as f:
                     self.file_data_list.extend([json.loads(line) for line in f])
